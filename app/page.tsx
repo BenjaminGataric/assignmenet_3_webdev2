@@ -1,3 +1,5 @@
+import MovieBoard from "@/components/MovieBoard";
+
 export default function Home() {
-  return <h1>TEST</h1>;
+  return <MovieBoard />;
 }
