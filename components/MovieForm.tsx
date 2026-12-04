@@ -5,6 +5,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Talk } from "@/data/talks";
 
+// onAdded lets the parent (MovieBoard) know when a new movie was saved
 interface TalkProps {
   onAdded: (talk: Talk) => void;
 }
@@ -13,6 +14,7 @@ const textfield =
   "w-full rounded-lg  border border-slate-300 px-4 py-2 my-3 text-slate-900 focus:border-cyan-500 focus:outline-none";
 const errortext = "text-sm text-rose-600 mt-1";
 
+// form for adding a new movie, uses react-hook-form with the zod schema for validation
 const MovieForm = ({ onAdded }: TalkProps) => {
   const [serverError, setServerError] = useState("");
   const {
@@ -29,6 +31,7 @@ const MovieForm = ({ onAdded }: TalkProps) => {
     },
   });
 
+  // only runs if the zod checks pass, then POSTs the movie to the API
   const onSubmit: SubmitHandler<MovieSchema> = async (data) => {
     setServerError("");
     const response = await fetch("/api/talks", {
@@ -40,7 +43,7 @@ const MovieForm = ({ onAdded }: TalkProps) => {
     if (response.ok) {
       const created: Talk = await response.json();
       onAdded(created);
-      reset();
+      reset(); // clear the form for the next movie
     } else {
       setServerError("The server SAID NO (" + response.status + ").");
     }
@@ -57,6 +60,7 @@ const MovieForm = ({ onAdded }: TalkProps) => {
       </div>
       <div className="mb-4">
         <label className={label}>Actors</label>
+        {/* four boxes that fill actorname[0] to actorname[3], empty ones get filtered out by the schema */}
         <input {...register("actorname.0")} className={textfield} />
         <input {...register("actorname.1")} className={textfield} />
         <input {...register("actorname.2")} className={textfield} />
