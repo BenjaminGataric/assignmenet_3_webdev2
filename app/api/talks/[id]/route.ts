@@ -1,15 +1,13 @@
 import { supabase } from "@/app/lib/supabase";
-import { acceptSchema } from "@/schema/talk";
+import { movieSchema } from "@/schema/talk";
 
 interface RouteProps {
   params: Promise<{ id: number }>;
 }
 
 export const PATCH = async (request: Request, { params }: RouteProps) => {
-  const { id } = await params;
-
-  const body = await request.json();
-  const result = acceptSchema.safeParse(body);
+  const id = Number((await params).id);
+  const result = movieSchema.safeParse(await request.json());
 
   if (!result.success) {
     return Response.json(
@@ -36,7 +34,7 @@ export const PATCH = async (request: Request, { params }: RouteProps) => {
 };
 
 export const DELETE = async (request: Request, { params }: RouteProps) => {
-  const { id } = await params;
+  const id = Number((await params).id);
   const { data, error } = await supabase
     .from("talks")
     .delete()
