@@ -46,7 +46,7 @@ const MovieBoard = () => {
             >
               <p className="font-semibold text-slate-900">{talk.name}</p>
               <p className="text-sm text-slate-500">
-                Actors: {talk.actorname.join(", ")}
+                Actors: {talk.actorName.join(", ")}
               </p>
               <p className="text-sm text-slate-500"> Year: {talk.year}</p>
               <div className="flex gap-2 mt-3">
