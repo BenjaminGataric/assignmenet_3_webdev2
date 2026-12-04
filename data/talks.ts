@@ -1,10 +1,12 @@
+// shape of one movie row (matches the "talks" table in Supabase)
 export interface Talk {
   id: number;
   name: string;
-  actorname: string[];
-  year: string;
+  actorname: string[]; // list of actors, shown joined with commas on the page
+  year: string; // release date as "YYYY-MM-DD"
 }
 
+// sample movies used to seed the database / for testing before Supabase was hooked up
 export const talks: Talk[] = [
   {
     id: 1,
