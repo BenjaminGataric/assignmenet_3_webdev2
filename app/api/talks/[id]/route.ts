@@ -20,7 +20,8 @@ export const PATCH = async (request: Request, { params }: RouteProps) => {
     .from("talks")
     .update(result.data)
     .eq("id", id)
-    .select();
+    .select()
+    .maybeSingle();
 
   if (error) {
     return Response.json({ error: error.message }, { status: 500 });
