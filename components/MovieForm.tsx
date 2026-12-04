@@ -24,7 +24,7 @@ const MovieForm = ({ onAdded }: TalkProps) => {
     resolver: zodResolver(movieSchema),
     defaultValues: {
       name: "",
-      actorName: [],
+      actorname: [],
       year: "",
     },
   });
@@ -36,6 +36,7 @@ const MovieForm = ({ onAdded }: TalkProps) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
+
     if (response.ok) {
       const created: Talk = await response.json();
       onAdded(created);
@@ -56,12 +57,12 @@ const MovieForm = ({ onAdded }: TalkProps) => {
       </div>
       <div className="mb-4">
         <label className={label}>Actors</label>
-        <input {...register("actorName")} className={textfield} />
-        <input {...register("actorName")} className={textfield} />
-        <input {...register("actorName")} className={textfield} />
-        <input {...register("actorName")} className={textfield} />
-        {errors.actorName && (
-          <p className={errortext}>{errors.actorName.message}</p>
+        <input {...register("actorname.0")} className={textfield} />
+        <input {...register("actorname.1")} className={textfield} />
+        <input {...register("actorname.2")} className={textfield} />
+        <input {...register("actorname.3")} className={textfield} />
+        {errors.actorname && (
+          <p className={errortext}>{errors.actorname.message}</p>
         )}
       </div>
       <div className="mb-4">
@@ -71,7 +72,10 @@ const MovieForm = ({ onAdded }: TalkProps) => {
       </div>
 
       <p className="text-sm text-red-900 mb-2">{serverError}</p>
-      <button className="w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700 transition cursor-pointer">
+      <button
+        type="submit"
+        className="w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700 transition cursor-pointer"
+      >
         Add Movie
       </button>
     </form>

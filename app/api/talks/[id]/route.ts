@@ -20,18 +20,19 @@ export const PATCH = async (request: Request, { params }: RouteProps) => {
 
   const { data, error } = await supabase
     .from("talks")
-    .update({ accepted: result.data.accepted })
+    .update(result.data)
     .eq("id", id)
-    .select();
+    .select()
+    .single();
 
   if (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }
   if (data.length === 0) {
-    return Response.json({ error: "There is no Movies." });
+    return Response.json({ error: "There are no Movies." });
   }
 
-  return Response.json(data[0]);
+  return Response.json(data);
 };
 
 export const DELETE = async (request: Request, { params }: RouteProps) => {
@@ -46,7 +47,7 @@ export const DELETE = async (request: Request, { params }: RouteProps) => {
     return Response.json({ error: error.message }, { status: 500 });
   }
   if (data.length === 0) {
-    return Response.json({ error: "There is no Movies." }, { status: 404 });
+    return Response.json({ error: "There are no Movies." }, { status: 404 });
   }
   return Response.json({ message: "Movie has been deleted." });
 };

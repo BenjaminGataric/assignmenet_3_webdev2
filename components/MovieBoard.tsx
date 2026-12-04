@@ -21,16 +21,8 @@ const MovieBoard = () => {
     setTalks([...talks, talk]);
   };
 
-  const handleAccept = async (id: number) => {
-    const response = await fetch("/api/talks/" + id, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ accepted: true }),
-    });
-    if (response.ok) {
-      const updated: Talk = await response.json();
-      setTalks(talks.map((talk) => (talk.id === id ? updated : talk)));
-    }
+  const handleChange = async (id: number) => {
+    // change function goes here
   };
 
   const handleWithdraw = async (id: number) => {
@@ -45,8 +37,34 @@ const MovieBoard = () => {
     <main className="max-w-5xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
       <section>
         <h2 className="text-2xl font-bold text-slate-900 mb-4 ">Movies List</h2>
-        <p className="text-sm text-slate-500">{}</p>
-        <ul className="flex flex-col gap-3">{/* map will go here */}</ul>
+        <p className="text-sm text-slate-500">{loadingText}</p>
+        <ul className="flex flex-col gap-3">
+          {talks.map((talk) => (
+            <li
+              key={talk.id}
+              className="bg-white rounded-xl border border-slate-200 p-4"
+            >
+              <p className="font-semibold text-slate-900">{talk.name}</p>
+              <p className="text-sm text-slate-500">
+                Actors: {talk.actorname.join(", ")}
+              </p>
+              <p className="text-sm text-slate-500"> Year: {talk.year}</p>
+              <div className="flex gap-2 mt-3">
+                <button
+                  onClick={() => handleWithdraw(talk.id)}
+                  className="rounded-lg px-3 py-1 text-sm font-semibold text-rose-700 hover:bg-rose-50 cursor-pointer"
+                >
+                  Delete
+                </button>
+              </div>
+              <div>
+                <button className="rounded-lg px-3 py-1 text-sm font-semibold text-cyan-700 hover:bg-cyan-50 cursor-pointer">
+                  Edit
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section>

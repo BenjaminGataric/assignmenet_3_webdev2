@@ -2,7 +2,12 @@ import { z } from "zod";
 
 export const movieSchema = z.object({
   name: z.string().min(1, { error: "Movie must have a title" }),
-  actorName: z.array(z.string().nonempty("Must have an actor")),
+  actorname: z
+    .array(z.string())
+    .transform((actors) => actors.map((actor) => actor.trim()).filter(Boolean))
+    .refine((actors) => actors.length > 0, {
+      error: "Enter at least one actor",
+    }),
   year: z.string(),
 });
 
