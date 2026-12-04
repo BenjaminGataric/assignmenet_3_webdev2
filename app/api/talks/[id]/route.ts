@@ -2,7 +2,7 @@ import { supabase } from "@/app/lib/supabase";
 import { movieSchema } from "@/schema/talk";
 
 interface RouteProps {
-  params: Promise<{ id: number }>;
+  params: Promise<{ id: string }>;
 }
 
 export const PATCH = async (request: Request, { params }: RouteProps) => {
