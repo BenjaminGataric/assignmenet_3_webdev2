@@ -3,6 +3,7 @@ import { useState, useEffect, type SubmitEvent } from "react";
 import { Talk } from "@/data/talks";
 import MovieForm from "../components/MovieForm";
 
+// shared tailwind classes for the inline edit form
 const editLabel =
   "w-full rounded-lg  border border-slate-300 px-4 py-2 my-3 text-slate-900 focus:border-cyan-500 focus:outline-none";
 const editButton =
@@ -10,9 +11,12 @@ const editButton =
 const cancelButton =
   "rounded-lg px-3 py-1 text-sm font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer";
 
+// main page component: shows the movie list and the add form side by side
+// handles loading, editing and deleting movies through the API routes
 const MovieBoard = () => {
   const [talks, setTalks] = useState<Talk[]>([]);
   const [loading, setLoading] = useState(true);
+  // id of the movie currently being edited (null = not editing anything)
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editValues, setEditValues] = useState({
     name: "",
@@ -20,6 +24,7 @@ const MovieBoard = () => {
     year: "",
   });
 
+  // load all movies once when the page first opens
   useEffect(() => {
     const loadMovies = async () => {
       setLoading(true);
@@ -31,10 +36,13 @@ const MovieBoard = () => {
     loadMovies();
   }, []);
 
+  // called by MovieForm after a movie is created, adds it to the list without refetching
   const handleAdded = (talk: Talk) => {
     setTalks([...talks, talk]);
   };
 
+  // switches a card into edit mode and fills the inputs with its current values
+  // actors are joined into one comma separated string for the text box
   const startEditing = (talk: Talk) => {
     setEditingId(talk.id);
     setEditValues({
@@ -44,6 +52,7 @@ const MovieBoard = () => {
     });
   };
 
+  // saves the edit: splits the actors back into an array and sends a PATCH
   const handleChange = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (editingId === null) return;
@@ -66,6 +75,7 @@ const MovieBoard = () => {
       return;
     }
 
+    // swap the old movie for the updated one in state
     const updated: Talk = await response.json();
     setTalks((current) =>
       current.map((talk) => (talk.id === updated.id ? updated : talk)),
@@ -73,6 +83,7 @@ const MovieBoard = () => {
     setEditingId(null);
   };
 
+  // deletes a movie and removes it from the list if the server says ok
   const handleWithdraw = async (id: number) => {
     const response = await fetch("/api/talks/" + id, { method: "DELETE" });
     if (response.ok) {
@@ -92,6 +103,7 @@ const MovieBoard = () => {
               key={talk.id}
               className="bg-white rounded-xl border border-slate-200 p-4"
             >
+              {/* show the edit form for the selected movie, otherwise show its details */}
               {editingId === talk.id ? (
                 <form onSubmit={handleChange} className="flex flex-col gap-2">
                   <input
