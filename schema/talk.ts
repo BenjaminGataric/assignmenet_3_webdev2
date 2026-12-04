@@ -2,10 +2,13 @@ import { z } from "zod";
 
 export const movieSchema = z.object({
   name: z.string().min(1, { error: "Movie must have a title" }),
-  actorName: z.array(z.string().nonempty("Must have an actor")),
-  year: z
-    .date()
-    .min(new Date("1888-10-14"), { error: "No Movies can before this date." }),
+  actorname: z
+    .array(z.string())
+    .transform((actors) => actors.map((actor) => actor.trim()).filter(Boolean))
+    .refine((actors) => actors.length > 0, {
+      error: "Enter at least one actor",
+    }),
+  year: z.string(),
 });
 
 export type MovieSchema = z.infer<typeof movieSchema>;
